@@ -1,0 +1,1 @@
+export default { poweredByHeader: false, async redirects() { return [["bang-gia","bang-gia"],["lien-he","lien-he"],["gioi-thieu","gioi-thieu"],["khuyen-mai-nha-khoa","uu-dai"]].map(([a,b]) => ({ source: `/bai-viet/${a}`, destination: `/${b}`, permanent: true })); } };

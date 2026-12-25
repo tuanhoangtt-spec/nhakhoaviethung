@@ -4,7 +4,7 @@ import { SITE, SERVICES, tel } from '@/js/site';
 import { getCategory, inCategory, categoryImage, uniqueCovers } from '@/js/content';
 import { meta } from '@/js/seo';
 
-export const metadata = meta({ path: '/' });
+export const metadata = { ...meta({ path: '/' }), title: { absolute: 'Nha Khoa Việt Hưng' } };
 
 export default function Home() {
   return (

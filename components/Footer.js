@@ -8,6 +8,7 @@ export default function Footer() {
         <div><h2>{SITE.name}</h2><address>{SITE.address}<br />{SITE.hours}</address></div>
         <div><h2>Liên hệ</h2>
           {SITE.phones.map((p) => <p key={p}><a href={tel(p)}>{p}</a></p>)}
+          <p><a href={tel(SITE.landline)}>ĐT: {SITE.landline}</a></p>
           <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p></div>
         <div><h2>Thông tin</h2>
           {MENU.map(([h, l]) => <p key={h}><Link href={h}>{l}</Link></p>)}</div>

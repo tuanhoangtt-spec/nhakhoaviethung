@@ -1,16 +1,17 @@
 import Link from 'next/link';
-import { body, inCategory, getCategory, cover, categoryImage, hasImage } from '@/js/content';
+import { body, inCategory, getCategory, uniqueCovers, categoryImage, hasImage } from '@/js/content';
 import { jsonLd } from '@/js/seo';
 import { SITE, SERVICES, tel } from '@/js/site';
 
 function Item({ href, img, children }) {
-  return <li><Link href={href}><img src={img} alt="" loading="lazy" />{children}</Link></li>;
+  return <li><Link href={href}>{img && <img src={img} alt="" loading="lazy" />}{children}</Link></li>;
 }
 
 export default function Article({ a, path, children, related = false }) {
   const crumbs = [['Trang chủ', '/'], related && [a.category.name, `/chuyen-muc/${a.category.slug}`], [a.title, path]].filter(Boolean);
   const html = body(a);
   const same = related ? inCategory(a.category.slug).filter((x) => x.slug !== a.slug).slice(0, 4) : [];
+  const sameCovers = uniqueCovers(same);
   const others = SERVICES.filter((s) => s !== a.category.slug).map(getCategory).filter(Boolean).slice(0, 5);
   return (
     <div className="wrap page with-side">
@@ -24,7 +25,6 @@ export default function Article({ a, path, children, related = false }) {
       <article className="prose">
         <h1>{a.title}</h1>
         {children}
-        {!html.includes('<img') && <img className="cover" src={cover(a)} alt="" />}
         <div dangerouslySetInnerHTML={{ __html: html }} />
       </article>
       <aside className="cta"><p>Cần bác sĩ tư vấn trực tiếp?</p><a className="call" href={tel(SITE.phones[0])}>Gọi {SITE.phones[0]}</a></aside>
@@ -36,7 +36,7 @@ export default function Article({ a, path, children, related = false }) {
           <a className="call" href={tel(SITE.phones[0])}>Gọi {SITE.phones[0]}</a>
         </section>
         {same.length > 0 && <section className="box"><h2>Bài cùng chuyên mục</h2><ul>
-          {same.map((x) => <Item key={x.slug} href={`/bai-viet/${x.slug}`} img={cover(x)}>{x.title}</Item>)}
+          {sameCovers.map((x) => <Item key={x.slug} href={`/bai-viet/${x.slug}`} img={x.cover}>{x.title}</Item>)}
         </ul></section>}
         <section className="box"><h2>Dịch vụ khác</h2><ul>
           {others.map((c) => <Item key={c.slug} href={`/chuyen-muc/${c.slug}`} img={categoryImage(c.slug)}>{c.name}</Item>)}

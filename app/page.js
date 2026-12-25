@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Card from '@/components/Card';
 import { SITE, SERVICES, tel } from '@/js/site';
-import { getCategory, inCategory, categoryImage } from '@/js/content';
+import { getCategory, inCategory, categoryImage, uniqueCovers } from '@/js/content';
 import { meta } from '@/js/seo';
 
 export const metadata = meta({ path: '/' });
@@ -19,7 +19,7 @@ export default function Home() {
           <img className="hero-img" src="/images/chuyen-muc/tay-trang-rang.jpg" alt="Nụ cười răng trắng" />
         </div>
       </section>
-      <div className="wrap page">
+      <div className="band"><div className="wrap page">
         <section className="doctor">
           <div className="photo"><img src="/images/stories/phamviethung.jpg" alt="Bác sĩ Phạm Việt Hưng" /></div>
           <div>
@@ -30,14 +30,22 @@ export default function Home() {
             <p><Link href="/gioi-thieu">Đọc thêm về phòng khám</Link></p>
           </div>
         </section>
+      </div></div>
+      <div className="band tint"><div className="wrap page">
         <section><h2>Dịch vụ nha khoa</h2>
           <ul className="services">{SERVICES.map(getCategory).filter(Boolean).map((c) =>
             <li key={c.slug}><Link href={`/chuyen-muc/${c.slug}`}><img src={categoryImage(c.slug)} alt="" loading="lazy" /><span>{c.name}</span></Link></li>)}</ul>
         </section>
-        {['cham-soc-rang-mieng', 'nha-khoa-tre-em'].map(getCategory).filter(Boolean).map((c) =>
-          <section key={c.slug}><h2><Link href={`/chuyen-muc/${c.slug}`}>{c.name}</Link></h2>
-            <div className="grid">{inCategory(c.slug).slice(0, 3).map((a) => <Card key={a.slug} a={a} />)}</div></section>)}
-      </div>
+      </div></div>
+      {['cham-soc-rang-mieng', 'nha-khoa-tre-em'].map(getCategory).filter(Boolean).map((c, i) => {
+        const list = uniqueCovers(inCategory(c.slug)).sort((a, b) => !!b.cover - !!a.cover).slice(0, 3);
+        return (
+          <div key={c.slug} className={i % 2 ? 'band tint' : 'band'}><div className="wrap page">
+            <section><h2><Link href={`/chuyen-muc/${c.slug}`}>{c.name}</Link></h2>
+              <div className="grid">{list.map((a) => <Card key={a.slug} a={a} />)}</div></section>
+          </div></div>
+        );
+      })}
     </>
   );
 }

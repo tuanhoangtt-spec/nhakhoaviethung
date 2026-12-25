@@ -23,4 +23,12 @@ export function categoryImage(slug) {
   if (hasImage(own)) return own;
   return inCategory(slug).find((a) => hasImage(a.image))?.image || '/images/chuyen-muc/tay-trang-rang.jpg';
 }
-export const cover = (a) => (hasImage(a.image) ? a.image : categoryImage(a.category.slug));
+// Mỗi ảnh chỉ dùng một lần trong một danh sách; bài không có ảnh riêng thì không hiện ảnh.
+export function uniqueCovers(list) {
+  const used = new Set();
+  return list.map((a) => {
+    const img = hasImage(a.image) && !used.has(a.image) ? a.image : null;
+    if (img) used.add(img);
+    return { ...a, cover: img };
+  });
+}
